@@ -992,5 +992,24 @@ function startNew(){own=true;RID='';AKEY='';S={};LT=null;initAdmin();$('#mode').
 })();
 }
 </script>
-</body>
+<style id="fix-movil">
+/* === Ajuste de pantalla para celulares === */
+html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+button,.btn,.link,.how,.mini,.sm{touch-action:manipulation}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#join:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}
+#view{display:flex;flex-direction:column;flex:1 0 auto}
+.splash{min-height:0}
+.dock{position:static;margin:10px auto 0;width:100%;padding:18px 20px 4px;background:none}
+.splash+.dock{margin-top:auto}
+#admin .dock{position:sticky;bottom:0;margin:20px auto 0;padding:24px 20px calc(70px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,255,255,0),var(--bg) 34%)}
+body:has(#admin:not([hidden])) main{padding-bottom:0}
+.sheet{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.isheet{max-height:calc(100dvh - 20px)}
+.tpls{overscroll-behavior-x:contain}
+body:has(#view .sheet),body:has(#ask:not([hidden])),body:has(#mix:not([hidden])){overflow:hidden}
+#admin .dock .btn{width:min(100%,340px)}
+.reno{width:min(70%,260px)}
+</style></body>
 </html>

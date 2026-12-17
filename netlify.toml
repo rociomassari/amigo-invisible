@@ -1,12 +1,12 @@
 [build]
-  publish = "."
+  publish = "public"
   command = "echo listo"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-[[redirects]]
-  from = "/assets/*"
-  to = "/:splat"
-  status = 200
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
